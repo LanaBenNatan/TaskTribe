@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useStore } from '@/lib/store';
 import { CHORE_LABELS, CHORE_ICONS, CHORE_TYPES, ChoreType } from '@/lib/types';
 import { suggestChildForChore } from '@/lib/suggestions';
+import ParentGate from '@/components/ParentGate';
 
 function AssignForm() {
   const router = useRouter();
@@ -111,8 +112,10 @@ function AssignForm() {
 
 export default function AssignPage() {
   return (
-    <Suspense>
-      <AssignForm />
-    </Suspense>
+    <ParentGate>
+      <Suspense>
+        <AssignForm />
+      </Suspense>
+    </ParentGate>
   );
 }

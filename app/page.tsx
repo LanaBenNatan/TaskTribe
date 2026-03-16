@@ -4,6 +4,7 @@ import { useStore } from '@/lib/store';
 import ChoreCard from '@/components/ChoreCard';
 import { CHORE_ICONS, CHORE_LABELS, CHORE_TYPES } from '@/lib/types';
 import { suggestChildForChore, getChoreBalance } from '@/lib/suggestions';
+import ParentGate from '@/components/ParentGate';
 import Link from 'next/link';
 
 export default function DashboardPage() {
@@ -17,6 +18,7 @@ export default function DashboardPage() {
   const getChild = (id: string) => children.find((c) => c.id === id);
 
   return (
+    <ParentGate>
     <div className="mx-auto max-w-5xl space-y-8 px-4 py-8">
       {/* Header */}
       <div className="flex items-center justify-between">
@@ -170,5 +172,6 @@ export default function DashboardPage() {
         </div>
       </section>
     </div>
+    </ParentGate>
   );
 }

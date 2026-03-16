@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useStore } from '@/lib/store';
 import ChoreCard from '@/components/ChoreCard';
 import { CHORE_LABELS, CHORE_TYPES, ChoreType } from '@/lib/types';
+import ParentGate from '@/components/ParentGate';
 
 export default function HistoryPage() {
   const { children, chores } = useStore();
@@ -19,6 +20,7 @@ export default function HistoryPage() {
   const getChild = (id: string) => children.find((c) => c.id === id);
 
   return (
+    <ParentGate>
     <div className="mx-auto max-w-3xl px-4 py-8">
       <h1 className="mb-2 text-2xl font-bold text-gray-900 dark:text-white">Chore History</h1>
       <p className="mb-6 text-sm text-gray-500 dark:text-gray-400">{approved.length} approved chore{approved.length !== 1 ? 's' : ''}</p>
@@ -63,5 +65,6 @@ export default function HistoryPage() {
         </div>
       )}
     </div>
+    </ParentGate>
   );
 }
